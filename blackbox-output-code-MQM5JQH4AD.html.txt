@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wander Gear PH - Lakbay Adventure Hiking Kits</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --green: #2d5a2d;
+            --green-light: #4a7c59;
+            --beige: #f5f5dc;
+            --brown: #8b4513;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6; color: #333; background: var(--beige);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header { background: var(--green); color: white; padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8em; font-weight: bold; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--beige); }
+        .cart-btn { background: var(--brown); color: white; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; }
+        
+        /* Hero */
+        .hero { 
+            background: linear-gradient(rgba(45,90,45,0.8), rgba(45,90,45,0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23a8d5ba" width="1200" height="600"/><path fill="%232d5a2d" d="M0 400Q300 200 600 400T1200 400V600H0z"/><circle fill="%23f5f5dc" cx="200" cy="150" r="30"/><circle fill="%23f5f5dc" cx="800" cy="120" r="25"/></svg>');
+            background-size: cover; color: white; text-align: center; padding: 100px 20px; 
+        }
+        .hero h1 { font-size: 3.5em; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3em; margin-bottom: 2rem; }
+        .cta-btn { background: var(--brown); color: white; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-size: 1.2em; display: inline-block; transition: transform 0.3s; }
+        .cta-btn:hover { transform: scale(1.05); }
+        
+        /* Sections */
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2.5em; color: var(--green); margin-bottom: 3rem; }
+        
+        /* Products */
+        .products { background: white; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .product-card { 
+            background: var(--beige); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            transition: transform 0.3s; text-align: center; padding: 2rem;
+        }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-img { width: 100%; height: 200px; background: linear-gradient(45deg, var(--green-light), var(--brown)); display: flex; align-items: center; justify-content: center; font-size: 4em; color: white; margin-bottom: 1rem; border-radius: 15px; }
+        .product-price { font-size: 2em; color: var(--green); font-weight: bold; }
+        .old-price { text-decoration: line-through; color: #999; font-size: 1.2em; margin-left: 0.5rem; }
+        
+        /* Health Profile */
+        .health-profile { background: var(--beige); }
+        .profile-form { max-width: 600px; margin: 0 auto; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: var(--green); }
+        .form-group input, .form-group select { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--green); }
+        #profile-result { display: none; margin-top: 2rem; padding: 2rem; background: var(--green-light); border-radius: 15px; color: white; }
+        .risk-level { font-size: 2em; font-weight: bold; margin-bottom: 1rem; }
+        .low { border-left: 5px solid #28a745; }
+        .moderate { border-left: 5px solid #ffc107; color: #333; background: #fff3cd; }
+        .high { border-left: 5px solid #dc3545; }
+        
+        /* How It Works */
+        .how-it-works { background: white; }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center; }
+        .step { position: relative; }
+        .step-number { background: var(--green); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: bold; margin: 0 auto 1rem; }
+        
+        /* Checkout */
+        .checkout { background: var(--beige); display: none; }
+        .checkout.active { display: block; }
+        .payment-methods { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 2rem 0; }
+        .payment-method { background: white; padding: 1.5rem; border-radius: 15px; text-align: center; flex: 1; min-width: 200px; }
+        
+        /* Footer */
+        footer { background: var(--green); color: white; text-align: center; padding: 2rem; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .nav-links { display: none; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🏔️ Wander Gear PH</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#health">Health Check</a></li>
+                <li><a href="#how">How It Works</a></li>
+            </ul>
+            <a href="#cart" class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (0)</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Explore with Confidence</h1>
+            <p>Your complete Lakbay Adventure Hiking Kit for safe outdoor journeys</p>
+            <a href="#products" class="cta-btn">🛒 Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section products">
+        <div class="container">
+            <h2 class="section-title">🏕️ Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><i class="fas fa-tools"></i></div>
+                    <h3>Lakbay Elite Survival Kit</h3>
+                    <p>Complete safety kit for serious adventurers. 25+ essential tools.</p>
+                    <div class="product-price">₱1,499 <span class="old-price">₱1,999</span></div>
+                    <button onclick="addToCart('Elite', 1499)" class="cta-btn" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><i class="fas fa-key"></i></div>
+                    <h3>Lakbay Mini Survival Keychain</h3>
+                    <p>Compact EDC essentials. Fits in your pocket.</p>
+                    <div class="product-price">₱399 <span class="old-price">₱599</span></div>
+                    <button onclick="addToCart('Mini', 399)" class="cta-btn" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Profile -->
+    <section id="health" class="section health-profile">
+        <div class="container">
+            <h2 class="section-title">🩺 Check Your Hiking Readiness</h2>
+            <div class="profile-form">
+                <form id="healthForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-birthday-cake"></i> Age</label>
+                        <input type="number" id="age" min="16" max="80" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-dumbbell"></i> Fitness Level</label>
+                        <select id="fitness" required>
+                            <option value="">Select...</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-notes-medical"></i> Medical Conditions</label>
+                        <input type="text" id="medical" placeholder="e.g., asthma, allergies (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-mountain"></i> Hiking Experience</label>
+                        <select id="experience" required>
+                            <option value="">Select...</option>
+                            <option value="first">First-time</option>
+                            <option value="occasional">Occasional</option>
+                            <option value="frequent">Frequent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-route"></i> Planned Activity</label>
+                        <select id="activity" required>
+                            <option value="">Select...</option>
+                            <option value="day">Day hike</option>
+                            <option value="overnight">Overnight</option>
+                            <option value="mountain">Mountain hike</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="cta-btn" style="width: 100%;">Generate My Profile</button>
+                </form>
+                <div id="profile-result"></div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; font-size: 0.9em; color: #666;">
+                <i class="fas fa-info-circle"></i> This is not medical advice. Consult professionals for serious conditions.
+            </p>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="section how-it-works">
+        <div class="container">
+            <h2 class="section-title">🎯 How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Kit</h3>
+                    <p>Elite for serious hikes or Mini for everyday carry</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Check Readiness</h3>
+                    <p>Complete health profile for personalized safety tips</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Purchase Securely</h3>
+                    <p>GCash, Bank Transfer or COD available</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Explore Safely</h3>
+                    <p>Hike with confidence knowing you're prepared</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout -->
+    <section id="checkout" class="section checkout">
+        <div class="container">
+            <h2 class="section-title">🛒 Checkout</h2>
+            <div id="cart-items"></div>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <i class="fas fa-mobile-alt fa-2x" style="color: #00b140;"></i>
+                    <h4>GCash</h4>
+                    <p>0956-123-4567</p>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-university fa-2x" style="color: #0066cc;"></i>
+                    <h4>Bank Transfer</h4>
+                    <p>BPI: 1234-5678-9012</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <p>Upload proof of payment to <strong>wandergearph@gmail.com</strong></p>
+                <button onclick="clearCart()" class="cta-btn">Continue Shopping</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Wander Gear PH. Explore Responsibly. 🌿</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        function addToCart(product, price) {
+            cart.push({product, price});
+            updateCartCount();
+            alert(`${product} added to cart!`);
+        }
+        
+        function updateCartCount() {
+            const cartBtn = document.querySelector('.cart-btn');
+            cartBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> Cart (${cart.length})`;
+        }
+        
+        document.querySelector('.cart-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('checkout').classList.add('active');
+            document.getElementById('cart-items').innerHTML = `
+                <h3>Your Cart (${cart.length} items)</h3>
+                ${cart.map(item => `<p>${item.product} - ₱${item.price}</p>`).join('')}
+                <p><strong>Total: ₱${cart.reduce((sum, item) => sum + item.price, 0)}</strong></p>
+            `;
+            document.querySelector('.nav-links a[href="#cart"]').click();
+        });
+        
+        function clearCart() {
+            cart = [];
+            updateCartCount();
+            document.getElementById('checkout').classList.remove('active');
+        }
+        
+        // Health Profile Logic
+        document.getElementById('healthForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const age = parseInt(document.getElementById('age').value);
+            const fitness = document.getElementById('fitness').value;
+            const medical = document.getElementById('medical').value.toLowerCase();
+            const experience = document.getElementById('experience').value;
+            const activity = document.getElementById('activity').value;
+            
+            let riskScore = 0;
+            let recommendations = [];
+            let gearList = [];
+            
+            // Risk calculation
+            if (age > 60 || age < 18) riskScore += 2;
+            if (fitness === 'beginner') riskScore += 1;
+            if (medical.includes('asthma') || medical.includes('heart')) riskScore += 3;
+            if (experience === 'first') riskScore += 2;
+            if (activity === 'mountain' || activity === 'overnight') riskScore += 1;
+            
+            let riskLevel, riskClass;
+            if (riskScore <= 2) {
+                riskLevel = 'Low Risk ✅';
+                riskClass = 'low';
+                recommendations = ['Perfect for day hikes!', 'Mini kit recommended', 'Stay hydrated'];
+                gearList = ['Lakbay Mini Keychain', 'Extra water', 'Sunscreen'];
+            } else if (riskScore <= 5) {
+                riskLevel = 'Moderate Risk ⚠️';
+                riskClass = 'moderate';
+                recommendations = ['Consider Elite kit', 'Bring buddy system', 'Check weather'];
+                gearList = ['Lakbay Elite Kit', 'First aid extras', 'Emergency whistle'];
+            } else {
+                riskLevel =
